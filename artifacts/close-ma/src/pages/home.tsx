@@ -151,8 +151,8 @@ export default function Home() {
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {/* Hero Section */}
-        <section className="flex h-screen min-h-[600px] w-full shrink-0 snap-start flex-col justify-center px-6 pb-16 pt-40 md:justify-end md:px-12 md:pb-24 lg:px-16">
-          <div className="max-w-5xl mt-auto">
+        <section className="relative flex h-screen min-h-[600px] w-full shrink-0 snap-start flex-col justify-center px-6 pb-16 pt-24 md:justify-end md:px-12 md:pb-24 md:pt-40 lg:px-16">
+          <div className="max-w-5xl">
             <h5 className="mb-4 animate-in fade-in slide-in-from-bottom-8 font-sans text-5xl font-light leading-[1.05] tracking-tight text-foreground duration-1000 sm:text-6xl md:text-8xl lg:text-9xl">
               At Close MA, <br className="hidden md:block" />We Are Hiring.
             </h5>
@@ -196,7 +196,7 @@ export default function Home() {
         </section>
 
         {/* Roles Section */}
-        <section className="flex min-h-screen w-full shrink-0 snap-start flex-col items-center justify-start md:justify-center px-6 pb-24 pt-40 md:px-12 lg:px-16">
+        <section className="flex min-h-screen w-full shrink-0 snap-start flex-col items-center justify-start md:justify-center px-6 pb-16 pt-24 md:pb-24 md:pt-40 md:px-12 lg:px-16">
           <div className="flex w-full flex-col items-center">
             <div className="mb-12 text-center animate-in fade-in slide-in-from-bottom-4 duration-700 sm:mb-14 md:mb-20">
               <h2 className="mb-2 font-sans text-4xl font-light tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
@@ -234,7 +234,7 @@ export default function Home() {
         </section>
 
         {/* About Section */}
-        <section className="flex min-h-screen w-full shrink-0 snap-start items-start md:items-center px-6 pb-24 pt-40 md:px-12 lg:px-16">
+        <section className="flex min-h-screen w-full shrink-0 snap-start items-start md:items-center px-6 pb-16 pt-24 md:pb-24 md:pt-40 md:px-12 lg:px-16">
           <div className="mx-auto w-full max-w-4xl">
             <div className="mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
               <h2 className="mb-4 font-sans text-4xl font-light tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
@@ -277,7 +277,7 @@ export default function Home() {
         </section>
 
         {/* Studio Life (Benefits) Section */}
-        <section className="flex min-h-screen w-full shrink-0 snap-start flex-col items-center justify-start md:justify-center px-6 pb-24 pt-40 md:px-12 lg:px-16">
+        <section className="flex min-h-screen w-full shrink-0 snap-start flex-col items-center justify-start md:justify-center px-6 pb-16 pt-24 md:pb-24 md:pt-40 md:px-12 lg:px-16">
           <div className="mx-auto w-full max-w-5xl">
             <div className="mb-20 text-center animate-in fade-in slide-in-from-bottom-4 duration-1000">
               <h2 className="mb-4 font-sans text-5xl font-light tracking-tight text-foreground sm:text-7xl md:text-8xl lg:text-9xl">
@@ -307,7 +307,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="relative min-h-[400px] mt-8">
+              <div className="relative min-h-[550px] mt-8 md:min-h-[400px]">
                 {[
                   {
                     title: "Work & Experience",
@@ -341,7 +341,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-24 border-t border-foreground/10 pt-16 text-center">
+            <div className="mt-12 border-t border-foreground/10 pt-12 text-center md:mt-24 md:pt-16">
               <div className="mx-auto max-w-2xl">
                 <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/30">Behind the scenes</p>
                 <p className="text-sm italic leading-relaxed text-foreground/40">
@@ -353,7 +353,7 @@ export default function Home() {
         </section>
 
         {/* Application Section */}
-        <section id="apply" className="flex min-h-screen w-full shrink-0 snap-start flex-col items-center justify-start md:justify-center px-6 pb-24 pt-40 md:px-12 lg:px-16">
+        <section id="apply" className="flex min-h-screen w-full shrink-0 snap-start flex-col items-center justify-start md:justify-center px-6 pb-16 pt-24 md:pb-24 md:pt-40 md:px-12 lg:px-16">
           <div className="mx-auto w-full max-w-5xl">
             <div className="mb-16 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
               <h2 className="mb-6 font-sans text-5xl font-light tracking-tighter text-foreground sm:text-7xl md:text-8xl lg:text-9xl">
@@ -370,7 +370,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-24 border-t border-foreground/5 pt-12 flex flex-col items-center gap-6 text-center">
+            <div className="mt-12 border-t border-foreground/5 pt-12 flex flex-col items-center gap-6 text-center md:mt-24">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-foreground/30">Direct Contact</p>
               <div className="flex flex-col items-center gap-2">
                 <a
