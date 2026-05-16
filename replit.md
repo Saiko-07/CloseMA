@@ -1,36 +1,38 @@
-# [Project name]
+# Close MA - Internship Hiring
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page internship hiring site for Close MA, a creative agency. Users can explore available roles, learn about the company, and submit applications directly through the site.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/close-ma run dev` — run the frontend (via workflow)
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env: none (frontend-only, no backend needed)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite (Tailwind v4, wouter for routing, next-themes for dark mode)
+- No backend / database (applications submitted directly to Google Sheets via Apps Script)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/close-ma/src/pages/home.tsx` — main landing page (hero, roles, about, benefits, apply)
+- `artifacts/close-ma/src/pages/role.tsx` — individual role detail page (`/roles/:slug`)
+- `artifacts/close-ma/src/components/` — shader background, magnetic buttons, custom cursor, grain overlay, application form
+- `artifacts/close-ma/src/lib/role-cache.ts` — in-memory cache for role data
+- `artifacts/close-ma/src/index.css` — Tailwind v4 theme with oklch color tokens
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Frontend-only: no API server needed. Application form POSTs directly to a Google Apps Script web app URL (no-cors mode).
+- Uses wouter for client-side routing instead of Next.js file-based routing.
+- ThemeProvider from next-themes defaults to dark mode.
+- Shader background (ChromaFlow + Swirl) is pure CSS animation, no canvas/WebGL required.
+- Loading state resolves after 300ms timeout instead of waiting for canvas rendering.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Users land on a dark, animated hero page for Close MA's internship program. They can scroll through sections: hero, roles grid, about/philosophy, studio life benefits, and an application form. Each role card links to a full detail page with responsibilities, skills, and a challenge prompt. The application form submits directly to Google Sheets.
 
 ## User preferences
 
@@ -38,7 +40,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Do NOT run `pnpm dev` at workspace root — use the workflow or `pnpm --filter @workspace/close-ma run dev`
+- The application form uses `mode: "no-cors"` to POST to Google Apps Script — success is assumed if fetch doesn't throw
 
 ## Pointers
 

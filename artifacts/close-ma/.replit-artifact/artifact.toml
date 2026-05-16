@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Close MA - Internship Hiring"
+version = "1.0.0"
+id = "artifacts/close-ma"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23383
+
+[services.development]
+run = "pnpm --filter @workspace/close-ma run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/close-ma", "run", "build" ]
+publicDir = "artifacts/close-ma/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23383"
+BASE_PATH = "/"
