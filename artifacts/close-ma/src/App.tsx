@@ -1,5 +1,6 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Home from "@/pages/home";
 import RolePage from "@/pages/role";
 import NotFound from "@/pages/not-found";
@@ -20,6 +21,7 @@ function App() {
       <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
         <Router />
       </WouterRouter>
+      <SpeedInsights />
     </ThemeProvider>
   );
 }
